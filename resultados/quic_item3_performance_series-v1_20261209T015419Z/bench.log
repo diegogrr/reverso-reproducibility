@@ -1,0 +1,10 @@
+PILOT protocol=v1 condition=ordered size=202500 packets=155 gap=0 saved=0 model_saved=- restored=0 boundary=0 first_read=202500 verified_bytes=202500
+PILOT protocol=VReverso condition=ordered size=202500 packets=156 gap=0 saved=0 model_saved=0 restored=0 boundary=3 first_read=65532 verified_bytes=202500
+PILOT protocol=v1 condition=swap-17 size=202500 packets=155 gap=17 saved=0 model_saved=- restored=0 boundary=0 first_read=202500 verified_bytes=202500
+PILOT protocol=VReverso condition=swap-17 size=202500 packets=156 gap=17 saved=17 model_saved=17 restored=17 boundary=3 first_read=65532 verified_bytes=202500
+PILOT protocol=v1 condition=hold-8x16 size=202500 packets=155 gap=128 saved=0 model_saved=- restored=0 boundary=0 first_read=202500 verified_bytes=202500
+PILOT protocol=VReverso condition=hold-8x16 size=202500 packets=156 gap=128 saved=16 model_saved=16 restored=16 boundary=3 first_read=65532 verified_bytes=202500
+PILOT protocol=v1 condition=rev-4 size=202500 packets=155 gap=116 saved=0 model_saved=- restored=0 boundary=0 first_read=202500 verified_bytes=202500
+PILOT protocol=VReverso condition=rev-4 size=202500 packets=156 gap=117 saved=117 model_saved=117 restored=117 boundary=3 first_read=65532 verified_bytes=202500
+PILOT protocol=v1 condition=rev-13 size=202500 packets=155 gap=143 saved=0 model_saved=- restored=0 boundary=0 first_read=202500 verified_bytes=202500
+PILOT protocol=VReverso condition=rev-13 size=202500 packets=156 gap=144 saved=144 model_saved=144 restored=144 boundary=3 first_read=65532 verified_bytes=202500

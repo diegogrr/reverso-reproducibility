@@ -1,0 +1,10 @@
+posicao	bloco	id	tentativa	inicio_utc	fim_utc	duracao_s	ociosa_pct	roubado_cpu1_pct	ocupacao_cpu0_pct	afinidade	oom_novos	status	valida	pasta
+1	E0	E0-ensaio	1	2026-12-08T22:56:45Z	2026-12-08T22:56:56Z	11	100	0.000	2.7	1	0	0	sim	quic_item3_performance_interleaved-s99_20261208T225647Z
+2	E1	E1-s1	1	2026-12-08T22:56:59Z	2026-12-08T22:59:50Z	171	99	0.000	0.3	1	0	0	sim	quic_item3_performance_interleaved-s1_20261208T225700Z
+3	E1	E1-s2	1	2026-12-08T22:59:52Z	2026-12-08T23:02:49Z	177	100	0.000	0.3	1	0	0	sim	quic_item3_performance_interleaved-s2_20261208T225954Z
+4	E2	E2-performance-1	1	2026-12-08T23:02:52Z	2026-12-08T23:04:00Z	68	99	0.000	0.5	1	0	0	sim	initial_cwin_bench_performance_20261208T230253Z
+5	E2	E2-default-2	1	2026-12-08T23:04:03Z	2026-12-08T23:05:13Z	70	99	0.000	0.5	1	0	0	sim	initial_cwin_bench_default_20261208T230405Z
+6	E2	E2-performance-3	1	2026-12-08T23:05:16Z	2026-12-08T23:06:32Z	76	99	0.000	0.5	1	0	0	sim	initial_cwin_bench_performance_20261208T230518Z
+7	E2	E2-default-4	1	2026-12-08T23:06:35Z	2026-12-08T23:07:44Z	69	99	0.000	0.5	1	0	0	sim	initial_cwin_bench_default_20261208T230637Z
+8	E2	E2-default-5	1	2026-12-08T23:07:47Z	2026-12-08T23:08:58Z	71	99	0.000	0.5	1	0	0	sim	initial_cwin_bench_default_20261208T230749Z
+9	E2	E2-performance-6	1	2026-12-08T23:09:00Z	2026-12-08T23:10:13Z	73	99	0.000	0.4	1	0	0	sim	initial_cwin_bench_performance_20261208T230902Z

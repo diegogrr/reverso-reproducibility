@@ -1,0 +1,13 @@
+ARG BASE_IMAGE=quiceh-bench:v1
+FROM ${BASE_IMAGE} AS original
+WORKDIR /opt/quiceh
+RUN test "$(git rev-parse HEAD)" = afa5481451330460b3a4450b957b377d1573d44a
+RUN cargo bench --locked --offline --bench quic_benchmarks --profile performance --no-run
+
+FROM original
+COPY item3/bench.patch /tmp/item3-bench.patch
+RUN cp quiceh/benches/quic_benchmarks.rs quiceh/benches/quic_item3.rs \
+    && git apply --unidiff-zero /tmp/item3-bench.patch
+COPY item3/pilot.rs quiceh/benches/item3/pilot.rs
+RUN cargo bench --locked --offline --bench quic_item3 --no-run
+RUN cargo bench --locked --offline --bench quic_item3 --profile performance --no-run

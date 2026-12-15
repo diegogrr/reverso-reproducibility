@@ -1,0 +1,49 @@
+# Ambiente da medicao
+
+data_utc: 20261207T023613Z
+suite: quic_item3
+perfil: default (target/release)
+binario: /opt/quiceh/target/release/deps/quic_item3-f48faa01ec24255f
+taskset_core: 0
+
+## CPU
+  model name	: AMD Ryzen 5 5500U with Radeon Graphics
+  nucleos_visiveis_no_cgroup: 1
+  cpus_online_no_host: 0-11
+
+## Frequencia
+  cpufreq: AUSENTE — o passo 1 do REPRODUCE.md (cpupower frequency-set)
+           NAO e executavel neste ambiente. Limitacao declarada.
+           Mitigacao: a metrica do Criterion aqui e TEMPO DE CPU
+           (with_measurement(CPUTime)), nao tempo de parede.
+
+## Kernel e toolchain
+  kernel: 5.15.167.4-microsoft-standard-WSL2
+  rustc: rustc 1.98.0 (88d9e12ae 2026-08-18)
+  cmake: cmake version 3.25.1
+  clang: Debian clang version 14.0.6
+
+## Artefato
+  repo: github.com/frochet/quiceh
+  commit: afa5481451330460b3a4450b957b377d1573d44a
+  commit_data: 2026-08-25 12:20:12 +0200
+
+## Amostragem
+  rodadas intercaladas fora do Criterion: em cada rodada, um voo de cada
+  condicao com cada variante, em ordem sorteada; relogio CPUTime (ProcessTime)
+modo_item3: interleaved
+imagem: sha256:cffd2f1958b54c68b5da823665b584773ef704358cddc902aaac62f8861c2fa3
+cpu_ociosa_antes_pct: 99
+args: --bench
+5c9b22c01778ebec78b4275ec77915c8744c021fa461692d1a07c029584b516a  /tmp/item3-cargo.patch
+ff62412978fe3c85d9cb5e3fee4f4e6f358585d17dc33e88b6eb7fd412c5b2ad  benches/quic_item3.rs
+af34b975dbed63b43d776533fe0665873db43de9b689f44c080e601446bf30bd  benches/item3/pilot.rs
+ab1ee1a6ba01a68ed6e02be0b2c96e21b1ad481f67f9511857f9cafac81e2efd  /opt/quiceh/target/release/deps/quic_item3-f48faa01ec24255f
+semente: 2
+rodadas: 5000
+repeticoes_por_sorteio: 1
+agrupamento: variante
+condicoes: ordered,swap-1,swap-3,swap-8,swap-17,swap-39,rev-2,hold-1x16,hold-2x16,hold-4x16,hold-8x16,rev-4,rev-13
+volume_por_condicao: 202500
+duracao_s: 446
+exit_status: 0

@@ -1,0 +1,27 @@
+# Ambiente da instancia (frente AWS, plano-aws-v2.md, secao 4.3)
+inicio_utc: 2026-12-08T22:53:27Z
+tipo: m7a.large
+zona: us-east-1b
+instancia: host-b
+indice: 2
+ordem_e1: 2 1
+ordem_e2: default performance performance default default performance
+kernel: 6.18.65-130.183.amzn2023.x86_64
+cpu:  AMD EPYC 9R14
+microcodigo:  0xa10115b
+irmas_da_cpu1: 1
+cpufreq: 
+cpuidle_driver: acpi_idle
+cpuidle_estados_cpu1: POLL C1 C2 
+memoria_mib: 7735
+docker: Docker version 25.0.14, build 0bab007
+imagem: quiceh-bench:item3-intercalado = sha256:52c35d2e079cd96c966de1389a58fa3f896efefa10d7d28644d6b4f50ec03b78 (digest da configuracao)
+imagem_no_notebook: sha256:cffd2f1958b54c68b5da823665b584773ef704358cddc902aaac62f8861c2fa3 (digest do indice OCI)
+camadas_sha256: 402589ed595b80d92cea13f2b6875ba3747b9f837191f19cd5c333d1fad7c47d
+alpine: sha256:d529dd0c6e5597ac7e4a3e2dea65c3fcc6173f4cae713c409265c1dd9914a11b
+binarios:
+  4609b987f80da420901f00f3f562038c73218c943858ae2a0453a22f1d8aa10f  /opt/quiceh/target/release/deps/initial_cwin_bench-210aa6d4a5848ee4
+  ab1ee1a6ba01a68ed6e02be0b2c96e21b1ad481f67f9511857f9cafac81e2efd  /opt/quiceh/target/release/deps/quic_item3-f48faa01ec24255f
+  8687b334a48ecaecfbf59be717ed5f45204d100fd46cbab0e7639c983d6309ec  /opt/quiceh/target/performance/deps/initial_cwin_bench-256785015bc9346e
+  ac8e2149aeeda20465e3812315ef50859261df05cbb9a9bb4d31710a1fbc9bd5  /opt/quiceh/target/performance/deps/quic_item3-43862196476a99f0
+logind_KillUserProcesses: padrao

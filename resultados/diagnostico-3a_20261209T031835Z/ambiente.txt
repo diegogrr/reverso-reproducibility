@@ -1,0 +1,14 @@
+# Ambiente da bateria
+inicio_utc: 2026-12-09T03:18:35Z
+cpu_hospedeiro: AMD Ryzen 5 5500U with Radeon Graphics         
+imagem: quiceh-bench:v1 = sha256:66a6f557d3f3e04366c96496245cbd3a6e1a2995d0edf35a58ba35c16644a8d2
+python: 3.13.8
+semente_ordem: 20261209
+repeticoes_por_celula: 3
+plano_de_energia: GUID do Esquema de Energia: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)
+modo_de_energia_achado: ded574b5-45a0-4f42-8737-46345c09c238
+modo_de_energia_na_condicao_E: 00000000-0000-0000-0000-000000000000
+carga_na_condicao_C: cargo build --release --offline --locked -j 2 -p quiceh, em laco, com CARGO_TARGET_DIR novo, imagem quiceh-bench:v1; 45 s antes da execucao; IDLE_MIN=0 no medir.sh; 60 s de repouso depois
+binarios (sha256, os que o run-bench.sh executaria):
+  4609b987f80da420901f00f3f562038c73218c943858ae2a0453a22f1d8aa10f  /opt/quiceh/target/release/deps/initial_cwin_bench-210aa6d4a5848ee4
+  8687b334a48ecaecfbf59be717ed5f45204d100fd46cbab0e7639c983d6309ec  /opt/quiceh/target/performance/deps/initial_cwin_bench-256785015bc9346e

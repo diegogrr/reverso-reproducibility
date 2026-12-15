@@ -1,0 +1,24 @@
+# Frente AWS: registro do involucro
+tipo: m7a.large
+zona: us-east-1b
+instancia: host-b
+bloco: E2
+id: E2-default-5
+posicao: 8
+tentativa: 1
+inicio_utc: 2026-12-08T23:08:00Z
+fim_utc: 2026-12-08T23:09:10Z
+duracao_s: 70
+ociosa_antes_pct: 99
+cpu1_stat_antes: cpu1 60379 112 14217 9745 2677 0 63 4 0 0
+cpu1_stat_depois: cpu1 66855 112 14555 9917 2681 0 63 4 0 0
+roubado_cpu1_pct: 0.000
+cpu0_stat_antes: cpu0 7765 99 3130 73028 2857 0 63 19 0 0
+cpu0_stat_depois: cpu0 7779 99 3146 79967 2864 0 63 20 0 0
+ocupacao_cpu0_pct: 0.4
+afinidade_efetiva_no_conteiner: 1
+oom_no_dmesg_antes_depois: 0 0
+imagem: sha256:52c35d2e079cd96c966de1389a58fa3f896efefa10d7d28644d6b4f50ec03b78
+binario_sha256: 4609b987f80da420901f00f3f562038c73218c943858ae2a0453a22f1d8aa10f
+status_medir: 0
+valida_v1_a_v4: sim

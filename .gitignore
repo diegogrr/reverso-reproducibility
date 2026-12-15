@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+audit-output/
+new-runs/
+medicao.lock
+*.pem
+*.key
+.env
+.aws/
+*.log
+!**/bench.log
+*.aux
+*.pdf
+*.synctex.gz
+/figura1-dados.tex

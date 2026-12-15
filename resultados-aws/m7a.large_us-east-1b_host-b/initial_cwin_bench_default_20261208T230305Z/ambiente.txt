@@ -1,0 +1,35 @@
+# Ambiente da medicao
+
+data_utc: 20261208T230305Z
+suite: initial_cwin_bench
+perfil: default (target/release)
+binario: /opt/quiceh/target/release/deps/initial_cwin_bench-210aa6d4a5848ee4
+taskset_core: 1
+
+## CPU
+  model name	: AMD EPYC 9R14
+  nucleos_visiveis_no_cgroup: 1
+  cpus_online_no_host: 0-1
+
+## Frequencia
+  cpufreq: AUSENTE — o passo 1 do REPRODUCE.md (cpupower frequency-set)
+           NAO e executavel neste ambiente. Limitacao declarada.
+           Mitigacao: a metrica do Criterion aqui e TEMPO DE CPU
+           (with_measurement(CPUTime)), nao tempo de parede.
+
+## Kernel e toolchain
+  kernel: 6.18.65-130.183.amzn2023.x86_64
+  rustc: rustc 1.98.0 (88d9e12ae 2026-08-18)
+  cmake: cmake version 3.25.1
+  clang: Debian clang version 14.0.6
+
+## Artefato
+  repo: github.com/frochet/quiceh
+  commit: afa5481451330460b3a4450b957b377d1573d44a
+  commit_data: 2026-08-25 12:20:12 +0200
+
+## Amostragem
+  fixada no codigo da suite: sample_size(5000), measurement_time(1s)
+  nenhum parametro de amostragem e passado na linha de comando
+duracao_s: 67
+exit_status: 0

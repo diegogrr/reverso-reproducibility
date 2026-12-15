@@ -1,0 +1,16 @@
+ARG BASE_IMAGE=quiceh-bench:v1
+FROM ${BASE_IMAGE} AS original
+WORKDIR /opt/quiceh
+RUN test "$(git rev-parse HEAD)" = afa5481451330460b3a4450b957b377d1573d44a
+RUN cargo bench --locked --offline --bench quic_benchmarks --profile performance --no-run
+
+FROM original
+COPY item3/cargo.patch /tmp/item3-cargo.patch
+RUN git apply --unidiff-zero /tmp/item3-cargo.patch
+COPY item3/quic_item3.rs quiceh/benches/quic_item3.rs
+COPY item3/pilot.rs quiceh/benches/item3/pilot.rs
+# What the suite changes relative to the authors' Figure 3.b benchmark.
+RUN diff -u quiceh/benches/quic_benchmarks.rs quiceh/benches/quic_item3.rs \
+      > /opt/item3-vs-quic_benchmarks.diff; test $? -eq 1
+RUN cargo bench --locked --offline --bench quic_item3 --no-run
+RUN cargo bench --locked --offline --bench quic_item3 --profile performance --no-run

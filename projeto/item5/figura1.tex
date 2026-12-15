@@ -1,0 +1,146 @@
+% B2 (08/12), blocks by variant. Panels a-c show gain in the performance
+% profile, panel d shows the relative time penalty in both profiles.
+% Data and intervals are generated from the versioned CSVs by dados-figura1.py.
+%
+% Colours: darker shades of the three categorical slots of the item 3 figure
+% (13/12), from 4.8:1 to 7.0:1 against white instead of 2.5:1 to 4.1:1, and a
+% purple (7.4:1) for the default profile in panel d. Line dashes and marker
+% shapes carry the same identity in greyscale.
+% The in-order control gets its own neutral marker, since every series starts
+% from it. The scenario ranges are interval bars, not shaded bands: the
+% Starlink and firewall ranges overlap between 1.6% and 2.3%, and two bands
+% would hide where the firewall range starts.
+%
+% Panel c expands the region around the first crossing. Panel d fixes
+% four holds and eight preserved frames and varies only the hold length.
+\input{figura1-dados.tex}
+\definecolor{figtrocas}{HTML}{1858A8}
+\definecolor{figlacunas}{HTML}{BF5016}
+\definecolor{figblocos}{HTML}{007963}
+\definecolor{figpadrao}{HTML}{70418D}
+\pgfplotsset{
+  figbase/.style={
+    scale only axis, width=5.72cm, height=3.45cm,
+    axis lines*=left, ymajorgrids, grid style={black!10},
+    extra y ticks={0}, extra y tick labels={},
+    extra y tick style={grid=major, major grid style={black!70, line width=0.6pt}},
+    tick label style={font=\sffamily\scriptsize},
+    label style={font=\sffamily\footnotesize},
+    title style={font=\sffamily\scriptsize, yshift=-1.5ex},
+    % Numbers in the sans-serif text font, like the rest of the labels.
+    /pgf/number format/assume math mode=true,
+    /pgf/number format/use comma,
+    every axis plot/.append style={line width=0.9pt},
+    error bars/error bar style={line width=0.6pt, solid},
+    error bars/error mark options={rotate=90, mark size=1.5pt, solid},
+  },
+  % Panels 1 and 2 share the y scale.
+  figalto/.style={ymin=-5, ymax=38, ytick={0,10,20,30}},
+  figerr/.style={error bars/.cd, y dir=both, y explicit},
+  fig trocas/.style={color=figtrocas, solid, mark=*, mark size=1.7pt,
+    mark options={solid, fill=figtrocas}},
+  fig lacunas/.style={color=figlacunas, densely dashed, mark=square*,
+    mark size=1.6pt, mark options={solid, fill=figlacunas}},
+  fig blocos/.style={color=figblocos, densely dotted, mark=triangle*,
+    mark size=2.1pt, mark options={solid, fill=figblocos}},
+  fig ordem/.style={only marks, black, mark=diamond*, mark size=2.4pt,
+    mark options={fill=white, line width=0.8pt}},
+}
+\tikzset{figfaixa/.style={black!60, line width=1.1pt,
+  {Bar[width=5pt]}-{Bar[width=5pt]}}}
+% Each series starts at a point another one owns: the in-order control, or
+% rev-2, the last swap. Its error bars therefore start at the second row, so
+% that every bar takes the colour of its marker; the control gets a black
+% one. The bars are drawn first, under the lines and markers.
+\newcommand{\figseries}[3]{% table, style, mark indices
+  \addplot+[#2, mark indices={#3}] table[x=f, y=G] {#1};}
+\newcommand{\figbarras}[3]{% table, colour, first row with a bar (0 or 1)
+  % An invisible path that carries only the bars: "only marks" would bring
+  % back a default marker, and draw=none would hide the bars unless they set
+  % their own colour. figerr changes the key path to error bars/, so it goes
+  % last.
+  \addplot+[forget plot, draw=none, mark=none,
+            skip coords between index={0}{#3},
+            error bars/error bar style={draw=#2},
+            error bars/error mark options={rotate=90, mark size=1.5pt, solid,
+                                           draw=#2},
+            figerr]
+    table[x=f, y=G,
+          y error plus expr=\thisrow{hi}-\thisrow{G},
+          y error minus expr=\thisrow{G}-\thisrow{lo}] {#1};}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 2, horizontal sep=1.85cm,
+                             vertical sep=2.05cm}, figbase]
+\nextgroupplot[figalto, title={(a) Padrões de chegada},
+  xmin=0, xmax=100, xtick={0,25,50,75,100},
+  ylabel={Ganho $G$ (\%)}, xlabel={Quadros preservados $f$ (\%)},
+  legend to name=figlegenda,
+  legend columns=4,
+  legend style={font=\sffamily\scriptsize, draw=none,
+                /tikz/every even column/.append style={column sep=1em}},
+  % One marker per legend sample: the series skip their first point.
+  legend image post style={mark indices={2}},
+]
+\figbarras{\figordem}{black}{0}
+\figbarras{\figtrocas}{figtrocas}{1}
+\figbarras{\figlacunas}{figlacunas}{1}
+\figbarras{\figblocos}{figblocos}{1}
+\figseries{\figtrocas}{fig trocas}{2,...,7}
+\addlegendentry{trocas entre vizinhos}
+\figseries{\figlacunas}{fig lacunas}{2,...,5}
+\addlegendentry{retenções de 16 posições}
+\figseries{\figblocos}{fig blocos}{2,...,8}
+\addlegendentry{blocos invertidos}
+\addplot+[fig ordem] table[x=f, y=G] {\figordem};
+\addlegendentry{em ordem (controle)}
+\nextgroupplot[figalto,
+  xmin=0, xmax=12, xtick={0,2,...,12},
+  title={(b) Cenários de rede},
+  ylabel={Ganho $G$ (\%)}, xlabel={Quadros preservados $f$ (\%)},
+]
+\figbarras{\figordem}{black}{0}
+\figbarras{\figtrocas}{figtrocas}{1}
+\figbarras{\figlacunas}{figlacunas}{1}
+\figseries{\figtrocas}{fig trocas}{2,...,7}
+\figseries{\figlacunas}{fig lacunas}{2,...,5}
+\addplot+[fig ordem] table[x=f, y=G] {\figordem};
+% Holds: every gap is open for 16 arrivals and preserves 2 frames, so g = 8f.
+\node[font=\sffamily\scriptsize, anchor=north east] at (axis cs:11.8,16.6)
+  {$g = 8f$};
+\draw[figfaixa] (axis cs:\figdpilo,6.5) -- (axis cs:\figdpihi,6.5)
+  node[midway, above=1pt, font=\sffamily\scriptsize, text=black]
+  {firewall com DPI};
+\draw[figfaixa] (axis cs:\figstarlo,1.5) -- (axis cs:\figstarhi,1.5)
+  node[right=2pt, font=\sffamily\scriptsize, text=black] {Starlink};
+\nextgroupplot[
+  xmin=73, xmax=98, xtick={75,80,...,95},
+  % A true minus sign: the tick labels are text, not math.
+  ymin=-5, ymax=10, ytick={-4,0,4,8}, yticklabels={−4,0,4,8},
+  title={(c) Inversões de blocos},
+  ylabel={Ganho $G$ (\%)}, xlabel={Quadros preservados $f$ (\%)},
+]
+\figbarras{\figblocos}{figblocos}{1}
+\figseries{\figblocos}{fig blocos}{2,...,8}
+\nextgroupplot[
+  title={(d) Quatro datagramas retidos},
+  xmin=2, xmax=32, xtick={4,8,16,24,30},
+  ymin=0, ymax=21, ytick={0,5,10,15,20},
+  xlabel={Retenção $d$ (posições)}, ylabel={Acréscimo $\dvr$ (\%)},
+  legend style={at={(0.015,0.985)},anchor=north west,
+                font=\sffamily\scriptsize,draw=none,fill=none},
+]
+\addplot+[black,solid,mark=*,mark size=1.6pt,mark options={solid,fill=black},figerr]
+  table[x=d,y=dvr,y error plus expr=\thisrow{hi}-\thisrow{dvr},
+        y error minus expr=\thisrow{dvr}-\thisrow{lo}] {\figperformance};
+\addlegendentry{performance}
+\addplot+[figpadrao,densely dashed,mark=square*,mark size=1.6pt,
+          mark options={solid,fill=figpadrao},figerr]
+  table[x=d,y=dvr,y error plus expr=\thisrow{hi}-\thisrow{dvr},
+        y error minus expr=\thisrow{dvr}-\thisrow{lo}] {\figdefault};
+\addlegendentry{padrão}
+\end{groupplot}
+\node[anchor=south] at ($(current bounding box.north) + (0,0.5ex)$)
+  {\pgfplotslegendfromname{figlegenda}};
+% The picture is nearly as wide as the text: a space after it would break
+% the line and add an empty one under the figure.
+\end{tikzpicture}%

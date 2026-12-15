@@ -1,2 +1,8 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Keep shell programs and benchmark inputs byte-stable on Windows.
+*.sh text eol=lf
+*.rs text eol=lf
+*.patch text eol=lf
+Dockerfile* text eol=lf

@@ -1,0 +1,49 @@
+--- a/quiceh/Cargo.toml
++++ b/quiceh/Cargo.toml
+@@ -97,0 +98,4 @@
++name = "quic_item3"
++harness = false
++
++[[bench]]
+--- a/quiceh/benches/quic_item3.rs
++++ b/quiceh/benches/quic_item3.rs
+@@ -1,0 +2,2 @@
++#[path = "item3/pilot.rs"]
++mod pilot;
+@@ -23 +25,2 @@
+-    let (..) = pipe.client.stream_recv(1, buf).unwrap();
++    let (read, _) = pipe.client.stream_recv(1, buf).unwrap();
++    assert_eq!(read, buf.len());
+@@ -29,0 +33 @@
++    size: usize,
+@@ -38,3 +42,3 @@
+-    let (b, ..) = pipe.client.stream_peek(1).unwrap();
+-
+-    black_box(b);
++    pilot::visit_stream(&mut pipe.client, size, |bytes| {
++        black_box(bytes);
++    });
+@@ -88,0 +93,5 @@
++    if std::env::var_os("ITEM3_VALIDATE").is_some() {
++        pilot::validate(&config_v1, &config_v3);
++        return;
++    }
++
+@@ -100,0 +110 @@
++        let order = pilot::Order::from_env();
+@@ -122 +132 @@
+-                        let flight =
++                        let mut flight =
+@@ -124,0 +135 @@
++                        order.apply(&mut flight);
+@@ -127 +138 @@
+-                    |(ref mut pipe, flight)| bench_v3_receive(pipe, flight),
++                    |(ref mut pipe, flight)| bench_v3_receive(pipe, flight, size),
+@@ -143 +154 @@
+-                        let flight =
++                        let mut flight =
+@@ -145,0 +157 @@
++                        order.apply(&mut flight);
+@@ -149 +161 @@
+-                        bench_v1_receive(pipe, flight, &mut buf)
++                        bench_v1_receive(pipe, flight, &mut buf[..size])
